@@ -78,7 +78,7 @@ class RAuthorizer extends CApplicationComponent
 		$authItem->bizRule = $bizRule!=='' ? $bizRule : null;
 
 		// Make sure that data is not already serialized.
-		if( @unserialize($data)===false )
+		if( @unserialize((string)$data)===false )
 			$authItem->data = $data!=='' ? $this->sanitizeExpression($data.';') : null;
 
 		$this->_authManager->saveAuthItem($authItem, $oldName);

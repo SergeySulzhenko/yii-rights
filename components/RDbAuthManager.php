@@ -167,7 +167,7 @@ class RDbAuthManager extends CDbAuthManager
 
 			$items = array();
 			foreach($command->queryAll() as $row)
-				$items[ $row['name'] ] = new CAuthItem($this, $row['name'], $row['type'], $row['description'], $row['bizrule'], unserialize($row['data']));
+				$items[ $row['name'] ] = new CAuthItem($this, $row['name'], $row['type'], $row['description'], $row['bizrule'], unserialize((string)$row['data']));
 		}
 		// No sorting required.
 		else
@@ -223,7 +223,7 @@ class RDbAuthManager extends CDbAuthManager
 			$children = array();
 			foreach( $this->db->createCommand($sql)->queryAll() as $row )
 			{
-				if( ($data = @unserialize($row['data']))===false )
+				if( ($data = @unserialize((string)$row['data']))===false )
 					$data = null;
 
 				$children[ $row['name'] ] = new CAuthItem($this, $row['name'], $row['type'], $row['description'], $row['bizrule'], $data);
@@ -246,7 +246,7 @@ class RDbAuthManager extends CDbAuthManager
 		$assignments=array();
 		foreach($command->queryAll($sql) as $row)
 		{
-			if(($data=@unserialize($row['data']))===false)
+			if(($data=@unserialize((string)$row['data']))===false)
 				$data=null;
 
 			$assignments[ $row['userid'] ] = new CAuthAssignment($this, $row['itemname'], $row['userid'], $row['bizrule'], $data);
